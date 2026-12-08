@@ -1,0 +1,24 @@
+name: Fill the two pages the renderer missed
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fill:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Decode the two images
+        run: |
+          mkdir -p pages/douri pages/shubah
+          base64 -d fill1.b64 > pages/douri/288.png
+          base64 -d fill2.b64 > pages/shubah/092.png
+          ls -l pages/douri/288.png pages/shubah/092.png
+          sha256sum pages/douri/288.png pages/shubah/092.png
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add pages/douri/288.png pages/shubah/092.png
+          git commit -m "Add the two pages the renderer missed"
+          git push
