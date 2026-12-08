@@ -40,6 +40,14 @@ jobs:
             fi
           done
           find "$GITHUB_WORKSPACE" -type f | wc -l
+      - name: Build the notes pack zip
+        run: |
+          cd "$GITHUB_WORKSPACE"
+          if [ -d notes/clips ]; then
+            rm -f notes/khalf.zip
+            zip -qr0 notes/khalf.zip notes/manifest.json notes/clips
+            ls -l notes/khalf.zip
+          fi
       - name: Commit and push
         run: |
           cd "$GITHUB_WORKSPACE"
