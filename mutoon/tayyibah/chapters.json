@@ -1,0 +1,450 @@
+[
+ {
+  "no": 1,
+  "title": "المقدمة",
+  "from_verse": 1,
+  "to_verse": 102,
+  "confidence": "high"
+ },
+ {
+  "no": 2,
+  "title": "باب الاستعاذة",
+  "from_verse": 103,
+  "to_verse": 106,
+  "confidence": "high"
+ },
+ {
+  "no": 3,
+  "title": "باب البسملة",
+  "from_verse": 107,
+  "to_verse": 111,
+  "confidence": "high"
+ },
+ {
+  "no": 4,
+  "title": "سورة أم القرآن",
+  "from_verse": 112,
+  "to_verse": 121,
+  "confidence": "high"
+ },
+ {
+  "no": 5,
+  "title": "باب الإدغام الكبير",
+  "from_verse": 122,
+  "to_verse": 150,
+  "confidence": "high"
+ },
+ {
+  "no": 6,
+  "title": "باب هاء الكناية",
+  "from_verse": 151,
+  "to_verse": 161,
+  "confidence": "high"
+ },
+ {
+  "no": 7,
+  "title": "باب المد والقصر",
+  "from_verse": 162,
+  "to_verse": 174,
+  "confidence": "high"
+ },
+ {
+  "no": 8,
+  "title": "باب الهمزتين من كلمة",
+  "from_verse": 175,
+  "to_verse": 196,
+  "confidence": "high"
+ },
+ {
+  "no": 9,
+  "title": "باب الهمزتين من كلمتين",
+  "from_verse": 197,
+  "to_verse": 202,
+  "confidence": "high"
+ },
+ {
+  "no": 10,
+  "title": "باب الهمز المفرد",
+  "from_verse": 203,
+  "to_verse": 228,
+  "confidence": "high"
+ },
+ {
+  "no": 11,
+  "title": "باب نقل حركة الهمزة إلى الساكن قبلها",
+  "from_verse": 229,
+  "to_verse": 234,
+  "confidence": "high"
+ },
+ {
+  "no": 12,
+  "title": "باب السكت على الساكن قبل الهمز وغيره",
+  "from_verse": 235,
+  "to_verse": 239,
+  "confidence": "high"
+ },
+ {
+  "no": 13,
+  "title": "باب وقف حمزة وهشام على الهمز",
+  "from_verse": 240,
+  "to_verse": 253,
+  "confidence": "high"
+ },
+ {
+  "no": 14,
+  "title": "فصل ذال إذ",
+  "from_verse": 254,
+  "to_verse": 255,
+  "confidence": "high"
+ },
+ {
+  "no": 15,
+  "title": "فصل دال قد",
+  "from_verse": 256,
+  "to_verse": 258,
+  "confidence": "high"
+ },
+ {
+  "no": 16,
+  "title": "فصل تاء التأنيث",
+  "from_verse": 259,
+  "to_verse": 261,
+  "confidence": "high"
+ },
+ {
+  "no": 17,
+  "title": "فصل لام هل وبل",
+  "from_verse": 262,
+  "to_verse": 264,
+  "confidence": "high"
+ },
+ {
+  "no": 18,
+  "title": "باب حروف قربت مخارجها",
+  "from_verse": 265,
+  "to_verse": 272,
+  "confidence": "high"
+ },
+ {
+  "no": 19,
+  "title": "باب أحكام النون الساكنة والتنوين",
+  "from_verse": 273,
+  "to_verse": 277,
+  "confidence": "high"
+ },
+ {
+  "no": 20,
+  "title": "باب الفتح والإمالة وبين اللفظين",
+  "from_verse": 278,
+  "to_verse": 326,
+  "confidence": "high"
+ },
+ {
+  "no": 21,
+  "title": "باب إمالة هاء التأنيث وما قبلها في الوقف",
+  "from_verse": 327,
+  "to_verse": 330,
+  "confidence": "high"
+ },
+ {
+  "no": 22,
+  "title": "باب مذاهبهم في الراءات",
+  "from_verse": 331,
+  "to_verse": 345,
+  "confidence": "high"
+ },
+ {
+  "no": 23,
+  "title": "باب اللامات",
+  "from_verse": 346,
+  "to_verse": 350,
+  "confidence": "high"
+ },
+ {
+  "no": 24,
+  "title": "باب الوقف على أواخر الكلم",
+  "from_verse": 351,
+  "to_verse": 356,
+  "confidence": "high"
+ },
+ {
+  "no": 25,
+  "title": "باب الوقف على مرسوم الخط",
+  "from_verse": 357,
+  "to_verse": 373,
+  "confidence": "high"
+ },
+ {
+  "no": 26,
+  "title": "باب مذاهبهم فى ياءات الإضافة",
+  "from_verse": 374,
+  "to_verse": 403,
+  "confidence": "high"
+ },
+ {
+  "no": 27,
+  "title": "باب مذاهبهم في الزوائد",
+  "from_verse": 404,
+  "to_verse": 424,
+  "confidence": "high"
+ },
+ {
+  "no": 28,
+  "title": "باب إفراد القراءات وجمعها",
+  "from_verse": 425,
+  "to_verse": 432,
+  "confidence": "high"
+ },
+ {
+  "no": 29,
+  "title": "سورة البقرة",
+  "from_verse": 433,
+  "to_verse": 521,
+  "confidence": "high"
+ },
+ {
+  "no": 30,
+  "title": "سورة آل عمران",
+  "from_verse": 522,
+  "to_verse": 551,
+  "confidence": "high"
+ },
+ {
+  "no": 31,
+  "title": "سورة النساء",
+  "from_verse": 552,
+  "to_verse": 576,
+  "confidence": "high"
+ },
+ {
+  "no": 32,
+  "title": "سورة المائدة",
+  "from_verse": 577,
+  "to_verse": 589,
+  "confidence": "high"
+ },
+ {
+  "no": 33,
+  "title": "سورة الأنعام",
+  "from_verse": 590,
+  "to_verse": 627,
+  "confidence": "high"
+ },
+ {
+  "no": 34,
+  "title": "سورة الأعراف",
+  "from_verse": 628,
+  "to_verse": 655,
+  "confidence": "high"
+ },
+ {
+  "no": 35,
+  "title": "سورة الأنفال",
+  "from_verse": 656,
+  "to_verse": 665,
+  "confidence": "high"
+ },
+ {
+  "no": 36,
+  "title": "سورة التوبة",
+  "from_verse": 666,
+  "to_verse": 676,
+  "confidence": "high"
+ },
+ {
+  "no": 37,
+  "title": "سورة يونس عليه السلام",
+  "from_verse": 677,
+  "to_verse": 686,
+  "confidence": "high"
+ },
+ {
+  "no": 38,
+  "title": "سورة هود عليه السلام",
+  "from_verse": 687,
+  "to_verse": 698,
+  "confidence": "high"
+ },
+ {
+  "no": 39,
+  "title": "سورة يوسف عليه السلام",
+  "from_verse": 699,
+  "to_verse": 707,
+  "confidence": "high"
+ },
+ {
+  "no": 40,
+  "title": "سورة الرعد وأختيها",
+  "from_verse": 708,
+  "to_verse": 719,
+  "confidence": "high"
+ },
+ {
+  "no": 41,
+  "title": "سورة النحل",
+  "from_verse": 720,
+  "to_verse": 727,
+  "confidence": "high"
+ },
+ {
+  "no": 42,
+  "title": "سورة الإسراء",
+  "from_verse": 728,
+  "to_verse": 741,
+  "confidence": "high"
+ },
+ {
+  "no": 43,
+  "title": "سورة الكهف",
+  "from_verse": 742,
+  "to_verse": 760,
+  "confidence": "high"
+ },
+ {
+  "no": 44,
+  "title": "سورة مريم عليها السلام",
+  "from_verse": 761,
+  "to_verse": 768,
+  "confidence": "high"
+ },
+ {
+  "no": 45,
+  "title": "سورة طه",
+  "from_verse": 769,
+  "to_verse": 784,
+  "confidence": "high"
+ },
+ {
+  "no": 46,
+  "title": "سورة الأنبياء عليهم السلام",
+  "from_verse": 785,
+  "to_verse": 791,
+  "confidence": "high"
+ },
+ {
+  "no": 47,
+  "title": "سورة الحج والمؤمنون",
+  "from_verse": 792,
+  "to_verse": 808,
+  "confidence": "high"
+ },
+ {
+  "no": 48,
+  "title": "سورة النور والفرقان",
+  "from_verse": 809,
+  "to_verse": 823,
+  "confidence": "high"
+ },
+ {
+  "no": 49,
+  "title": "سورة الشعراء وأختيها",
+  "from_verse": 824,
+  "to_verse": 841,
+  "confidence": "high"
+ },
+ {
+  "no": 50,
+  "title": "سورة العنكبوت والروم",
+  "from_verse": 842,
+  "to_verse": 848,
+  "confidence": "high"
+ },
+ {
+  "no": 51,
+  "title": "ومن سورة لقمان عليه السلام إلى سورة يس",
+  "from_verse": 849,
+  "to_verse": 872,
+  "confidence": "high"
+ },
+ {
+  "no": 52,
+  "title": "سورة يس",
+  "from_verse": 873,
+  "to_verse": 881,
+  "confidence": "high"
+ },
+ {
+  "no": 53,
+  "title": "سورة الصافات",
+  "from_verse": 882,
+  "to_verse": 886,
+  "confidence": "high"
+ },
+ {
+  "no": 54,
+  "title": "ومن سورة ص إلى سورة الأحقاف",
+  "from_verse": 887,
+  "to_verse": 917,
+  "confidence": "high"
+ },
+ {
+  "no": 55,
+  "title": "سورة الأحقاف وأختيها",
+  "from_verse": 918,
+  "to_verse": 926,
+  "confidence": "high"
+ },
+ {
+  "no": 56,
+  "title": "ومن سورة الحجرات إلى سورة الرحمن عز وجل",
+  "from_verse": 927,
+  "to_verse": 935,
+  "confidence": "high"
+ },
+ {
+  "no": 57,
+  "title": "سورة الرحمن عز وجل",
+  "from_verse": 936,
+  "to_verse": 939,
+  "confidence": "high"
+ },
+ {
+  "no": 58,
+  "title": "ومن سورة الواقعة إلى سورة التغابن",
+  "from_verse": 940,
+  "to_verse": 953,
+  "confidence": "high"
+ },
+ {
+  "no": 59,
+  "title": "ومن سورة التغابن إلى سورة الإنسان",
+  "from_verse": 954,
+  "to_verse": 970,
+  "confidence": "high"
+ },
+ {
+  "no": 60,
+  "title": "سورة الإنسان والمرسلات",
+  "from_verse": 971,
+  "to_verse": 978,
+  "confidence": "high"
+ },
+ {
+  "no": 61,
+  "title": "ومن سورة النبإ إلى سورة التطفيف",
+  "from_verse": 979,
+  "to_verse": 985,
+  "confidence": "high"
+ },
+ {
+  "no": 62,
+  "title": "ومن سورة التطفيف إلى سورة الشمس",
+  "from_verse": 986,
+  "to_verse": 994,
+  "confidence": "high"
+ },
+ {
+  "no": 63,
+  "title": "ومن سورة الشمس إلى آخر القرآن",
+  "from_verse": 995,
+  "to_verse": 999,
+  "confidence": "high"
+ },
+ {
+  "no": 64,
+  "title": "باب التكبير",
+  "from_verse": 1000,
+  "to_verse": 1015,
+  "confidence": "high"
+ }
+]

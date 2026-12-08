@@ -5,10 +5,13 @@
  "audio": "audio.m4a",
  "text": "text.txt",
  "format": "aac-lc mono 32 kbit in m4a",
- "duration_seconds": 11809.642,
+ "duration_seconds": 11795.282,
  "source": "https://archive.org/download/qurani-matn-al-shatibiyyah/shatibiyyah_ayman_swaid.mp3",
  "licence": null,
  "licence_note": "صفحة الأرشيف لا تذكر ترخيصًا؛ الرافع اسمه لا يحدد حقوق النشر.",
- "segments": null,
- "segments_note": "لا توجد توقيتات بيت-بيت لهذا التسجيل بعد؛ تُضاف كملف segments.json بنفس المجلد."
+ "segments": "segments.json",
+ "segments_note": "لا توجد توقيتات بيت-بيت لهذا التسجيل بعد؛ تُضاف كملف segments.json بنفس المجلد.",
+ "intro_trimmed_seconds": 14.36,
+ "announce": "announce.m4a",
+ "audio_note": "الصوت مقصوص عند أول بيت؛ التوقيتات في segments.json نسبة إلى بداية هذا الملف."
 }
