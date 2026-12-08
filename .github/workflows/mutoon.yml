@@ -1,0 +1,73 @@
+name: Mutoon pack
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download the six recordings
+        run: |
+          set -e
+          mkdir -p /tmp/src
+          dl() { curl -fL --retry 3 -o "/tmp/src/$1" "$2"; }
+          dl shatibiyyah_swaid.mp3 https://archive.org/download/qurani-matn-al-shatibiyyah/shatibiyyah_ayman_swaid.mp3
+          dl shatibiyyah_taha.mp3 https://archive.org/download/Mutun_kiraat_mujtami3a/shatbeya.mp3
+          dl jazariyyah_swaid.mp3 https://archive.org/download/qurani-matn-al-jazariyyah/jazariyyah_ayman_swaid.mp3
+          dl jazariyyah_taha.mp3 https://archive.org/download/Mutun_Tajweed/jazarya.mp3
+          dl tayyibah_swaid.mp3 https://archive.org/download/qurani-matn-tayyibat-al-nashr/tayyibah_ayman_swaid.mp3
+          dl tayyibah_taha.mp3 https://archive.org/download/Mutun_kiraat_mujtami3a/tayebatunashr.mp3
+          ls -l /tmp/src
+      - name: Encode one m4a per reciter
+        run: |
+          set -e
+          mkdir -p mutoon/shatibiyyah/swaid mutoon/shatibiyyah/taha-al-fahd \
+                   mutoon/jazariyyah/swaid mutoon/jazariyyah/taha-al-fahd \
+                   mutoon/tayyibah/swaid mutoon/tayyibah/taha-al-fahd
+          enc() { ffmpeg -y -v error -i "/tmp/src/$1" -ac 1 -ar "$3" -c:a aac -aac_coder fast -b:a 32k -movflags +faststart "mutoon/$2/audio.m4a"; }
+          enc shatibiyyah_swaid.mp3 shatibiyyah/swaid 48000
+          enc shatibiyyah_taha.mp3 shatibiyyah/taha-al-fahd 16000
+          enc jazariyyah_swaid.mp3 jazariyyah/swaid 44100
+          enc jazariyyah_taha.mp3 jazariyyah/taha-al-fahd 22050
+          enc tayyibah_swaid.mp3 tayyibah/swaid 44100
+          enc tayyibah_taha.mp3 tayyibah/taha-al-fahd 22050
+          ls -l mutoon/*/*/audio.m4a
+      - name: Write a manifest beside each recording
+        run: |
+          python3 - <<'PY'
+          import json, subprocess
+          rows = [
+            ("shatibiyyah", "swaid", "أيمن سويد", "https://archive.org/download/qurani-matn-al-shatibiyyah/shatibiyyah_ayman_swaid.mp3"),
+            ("shatibiyyah", "taha-al-fahd", "طه الفهد", "https://archive.org/download/Mutun_kiraat_mujtami3a/shatbeya.mp3"),
+            ("jazariyyah", "swaid", "أيمن سويد", "https://archive.org/download/qurani-matn-al-jazariyyah/jazariyyah_ayman_swaid.mp3"),
+            ("jazariyyah", "taha-al-fahd", "طه الفهد", "https://archive.org/download/Mutun_Tajweed/jazarya.mp3"),
+            ("tayyibah", "swaid", "أيمن سويد", "https://archive.org/download/qurani-matn-tayyibat-al-nashr/tayyibah_ayman_swaid.mp3"),
+            ("tayyibah", "taha-al-fahd", "طه الفهد", "https://archive.org/download/Mutun_kiraat_mujtami3a/tayebatunashr.mp3"),
+          ]
+          for matn, rec, name, url in rows:
+              path = "mutoon/%s/%s/audio.m4a" % (matn, rec)
+              dur = float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", path]).strip())
+              man = {
+                "matn": matn, "reciter": name, "reciter_key": rec,
+                "audio": "audio.m4a", "text": "text.txt",
+                "format": "aac-lc mono 32 kbit in m4a",
+                "duration_seconds": round(dur, 3),
+                "source": url,
+                "licence": None,
+                "licence_note": "صفحة الأرشيف لا تذكر ترخيصًا؛ الرافع اسمه لا يحدد حقوق النشر.",
+                "segments": None,
+                "segments_note": "لا توجد توقيتات بيت-بيت لهذا التسجيل بعد؛ تُضاف كملف segments.json بنفس المجلد.",
+              }
+              with open("mutoon/%s/%s/manifest.json" % (matn, rec), "w", encoding="utf-8") as f:
+                  json.dump(man, f, ensure_ascii=False, indent=1)
+          PY
+      - name: Commit
+        run: |
+          set -e
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A mutoon
+          git commit -m "mutoon: three texts, two recitations each" || echo "nothing to commit"
+          git push
