@@ -5,10 +5,13 @@
  "audio": "audio.m4a",
  "text": "text.txt",
  "format": "aac-lc mono 32 kbit in m4a",
- "duration_seconds": 12242.234,
+ "duration_seconds": 12215.074,
  "source": "https://archive.org/download/Mutun_kiraat_mujtami3a/shatbeya.mp3",
  "licence": null,
  "licence_note": "صفحة الأرشيف لا تذكر ترخيصًا؛ الرافع اسمه لا يحدد حقوق النشر.",
- "segments": null,
- "segments_note": "لا توجد توقيتات بيت-بيت لهذا التسجيل بعد؛ تُضاف كملف segments.json بنفس المجلد."
+ "segments": "segments.json",
+ "segments_note": "لا توجد توقيتات بيت-بيت لهذا التسجيل بعد؛ تُضاف كملف segments.json بنفس المجلد.",
+ "intro_trimmed_seconds": 27.16,
+ "announce": "announce.m4a",
+ "audio_note": "الصوت مقصوص عند أول بيت؛ التوقيتات في segments.json نسبة إلى بداية هذا الملف."
 }
