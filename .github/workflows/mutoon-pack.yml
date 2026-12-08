@@ -1,0 +1,123 @@
+name: Mutoon pack (texts, chapters, segments, announcements, trimmed audio)
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  pack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install ffmpeg
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+          ffmpeg -version | head -1
+      - name: Texts, chapters, segments and announcements
+        run: |
+          set -e
+          python3 - <<'PY'
+          import base64, gzip, json, os
+          SRC = "mutoon-src"
+          # المتن، القارئ، مفتاح الملف، مجلد المصدر الصوتي
+          READY = [
+              ("shatibiyyah", "swaid", "shatibiyyah_swaid",
+               "https://archive.org/download/qurani-matn-al-shatibiyyah/shatibiyyah_ayman_swaid.mp3", 48000),
+              ("tayyibah", "swaid", "tayyibah_swaid",
+               "https://archive.org/download/qurani-matn-tayyibat-al-nashr/tayyibah_ayman_swaid.mp3", 44100),
+              ("jazariyyah", "swaid", "jazariyyah_swaid",
+               "https://archive.org/download/qurani-matn-al-jazariyyah/jazariyyah_ayman_swaid.mp3", 44100),
+              ("jazariyyah", "taha-al-fahd", "jazariyyah_taha",
+               "https://archive.org/download/Mutun_Tajweed/jazarya.mp3", 22050),
+          ]
+          MATNS = ["shatibiyyah", "tayyibah", "jazariyyah"]
+          ALL = [("shatibiyyah", "swaid"), ("shatibiyyah", "taha-al-fahd"),
+                 ("tayyibah", "swaid"), ("tayyibah", "taha-al-fahd"),
+                 ("jazariyyah", "swaid"), ("jazariyyah", "taha-al-fahd")]
+          for m in MATNS:
+              os.makedirs("mutoon/%s" % m, exist_ok=True)
+              ch = os.path.join(SRC, "chapters_%s.json" % m)
+              if os.path.exists(ch):
+                  with open(ch, encoding="utf-8") as f:
+                      json.dump(json.load(f), open("mutoon/%s/chapters.json" % m, "w", encoding="utf-8"),
+                                ensure_ascii=False, indent=1)
+              txt = os.path.join(SRC, "%s.txt" % m)
+              if os.path.exists(txt):
+                  data = open(txt, encoding="utf-8").read()
+                  for mm, rr in ALL:
+                      if mm != m: continue
+                      os.makedirs("mutoon/%s/%s" % (mm, rr), exist_ok=True)
+                      open("mutoon/%s/%s/text.txt" % (mm, rr), "w", encoding="utf-8").write(data)
+          # الإعلانات: مضغوطة base64، تُفكّ إلى m4a في مجلد القارئ
+          for (m, r) in ALL:
+              key = "%s_%s" % (m, "swaid" if r == "swaid" else "taha")
+              b64 = os.path.join(SRC, "announce_%s.m4a.b64" % key)
+              if os.path.exists(b64):
+                  raw = base64.b64decode(open(b64).read())
+                  open("mutoon/%s/%s/announce.m4a" % (m, r), "wb").write(raw)
+                  print("announce", m, r, len(raw))
+          # المقاطع: نطرح المقدمة من كل توقيت مرة واحدة، ونكتب علامة أن الطرح اتعمل
+          for (m, r, key, url, sr) in READY:
+              gz = os.path.join(SRC, "seg_%s.json.gz.b64" % key)
+              if not os.path.exists(gz):
+                  print("missing", gz); continue
+              seg = json.loads(gzip.decompress(base64.b64decode(open(gz).read())).decode("utf-8"))
+              segs = seg["segments"] if isinstance(seg, dict) else seg
+              intro = float(segs[0]["start"])
+              out = []
+              for s in segs:
+                  o = dict(s)
+                  o["start"] = round(s["start"] - intro, 3)
+                  o["end"] = round(s["end"] - intro, 3)
+                  out.append(o)
+              meta = {"matn": m, "reciter": seg.get("reciter") if isinstance(seg, dict) else None,
+                      "intro_trimmed_seconds": round(intro, 3),
+                      "audio_duration": round(float(seg.get("audio_duration", 0)) - intro, 3) if isinstance(seg, dict) else None,
+                      "content_end_sec": out[-1]["end"], "verses": len(out), "segments": out}
+              os.makedirs("mutoon/%s/%s" % (m, r), exist_ok=True)
+              with open("mutoon/%s/%s/segments.json" % (m, r), "w", encoding="utf-8") as f:
+                  json.dump(meta, f, ensure_ascii=False, separators=(",", ":"))
+              print("segments", m, r, "intro", intro, "verses", len(out), "end", out[-1]["end"])
+              man_path = "mutoon/%s/%s/manifest.json" % (m, r)
+              man = json.load(open(man_path, encoding="utf-8")) if os.path.exists(man_path) else {}
+              man["intro_trimmed_seconds"] = round(intro, 3)
+              man["segments"] = "segments.json"
+              man["announce"] = "announce.m4a"
+              man["audio_note"] = "الصوت مقصوص عند أول بيت؛ التوقيتات في segments.json نسبة إلى بداية هذا الملف."
+              with open(man_path, "w", encoding="utf-8") as f:
+                  json.dump(man, f, ensure_ascii=False, indent=1)
+          with open("/tmp/ready.json", "w", encoding="utf-8") as f:
+              json.dump([{"matn": m, "reciter": r, "key": k, "url": u, "sr": s} for (m, r, k, u, s) in READY], f)
+          PY
+      - name: Trim the recordings at the first بيت
+        run: |
+          set -e
+          mkdir -p /tmp/src
+          python3 - <<'PY'
+          import json, subprocess
+          ready = json.load(open("/tmp/ready.json"))
+          for row in ready:
+              m, r, url, sr = row["matn"], row["reciter"], row["url"], row["sr"]
+              intro = json.load(open("mutoon/%s/%s/manifest.json" % (m, r), encoding="utf-8"))["intro_trimmed_seconds"]
+              mp3 = "/tmp/src/%s.mp3" % row["key"]
+              subprocess.run(["curl", "-fL", "--retry", "3", "-o", mp3, url], check=True)
+              out = "mutoon/%s/%s/audio.m4a" % (m, r)
+              subprocess.run(["ffmpeg", "-y", "-v", "error", "-ss", str(intro), "-i", mp3,
+                              "-ac", "1", "-ar", str(sr), "-c:a", "aac", "-aac_coder", "fast",
+                              "-b:a", "32k", "-movflags", "+faststart", out], check=True)
+              dur = float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries",
+                          "format=duration", "-of", "csv=p=0", out]).strip())
+              print(m, r, "trimmed at", intro, "->", out, round(dur, 1), "s")
+              man_path = "mutoon/%s/%s/manifest.json" % (m, r)
+              man = json.load(open(man_path, encoding="utf-8"))
+              man["duration_seconds"] = round(dur, 3)
+              json.dump(man, open(man_path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+          PY
+      - name: Commit
+        run: |
+          set -e
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A mutoon
+          git commit -m "mutoon: chapters, clean texts, bait segments, announcements, trimmed audio" || echo "nothing to commit"
+          git push
