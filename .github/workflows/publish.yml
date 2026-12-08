@@ -65,21 +65,6 @@ jobs:
             ls -l "$GITHUB_WORKSPACE/apk"
             sha256sum "$GITHUB_WORKSPACE/apk/qiraat.apk"
           fi
-      - name: Fill any page the renderer left out
-        run: |
-          set -e
-          mkdir -p "$GITHUB_WORKSPACE/pages/douri" "$GITHUB_WORKSPACE/pages/shubah"
-          fill() {
-            d="$1"; n="$2"; f=$(printf "%s/%03d.png" "$d" "$n")
-            if [ -f "$GITHUB_WORKSPACE/pages/$f" ]; then return; fi
-            src=$(printf "https://raw.githubusercontent.com/quran-ws/quran-svg/main/mushafs/%s/kfqc/svg/%03d.svg" "$d" "$n")
-            curl -sfL "$src" -o /tmp/fill.svg
-            convert -density 267 /tmp/fill.svg -resize 1280x -background white -alpha remove -alpha off -colors 4 -dither None -strip "PNG8:$GITHUB_WORKSPACE/pages/$f"
-            ls -l "$GITHUB_WORKSPACE/pages/$f"
-          }
-          fill douri 288
-          fill shubah 92
-
       - name: Commit and push
         run: |
           cd "$GITHUB_WORKSPACE"
