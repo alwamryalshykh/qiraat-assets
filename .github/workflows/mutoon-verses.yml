@@ -13,10 +13,15 @@ jobs:
     timeout-minutes: 180
     steps:
       - uses: actions/checkout@v4
+      - name: Install ffmpeg
+        run: |
+          set -e
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+          ffmpeg -version | head -1
       - name: Cut one audio file per bait
         run: |
           set -e
-          ffmpeg -version | head -1
           python3 tools/cut_verses.py
       - name: Commit the clips
         run: |
