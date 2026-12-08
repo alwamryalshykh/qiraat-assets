@@ -1,0 +1,121 @@
+[
+ {
+  "no": 1,
+  "title": "المقدمة",
+  "from_verse": 1,
+  "to_verse": 8,
+  "confidence": "high"
+ },
+ {
+  "no": 2,
+  "title": "باب مخارج الحروف",
+  "from_verse": 9,
+  "to_verse": 19,
+  "confidence": "high"
+ },
+ {
+  "no": 3,
+  "title": "باب صفات الحروف",
+  "from_verse": 20,
+  "to_verse": 26,
+  "confidence": "high"
+ },
+ {
+  "no": 4,
+  "title": "باب معرفة التجويد",
+  "from_verse": 27,
+  "to_verse": 33,
+  "confidence": "high"
+ },
+ {
+  "no": 5,
+  "title": "باب الترقيق",
+  "from_verse": 34,
+  "to_verse": 40,
+  "confidence": "high"
+ },
+ {
+  "no": 6,
+  "title": "باب أحكام الراءات",
+  "from_verse": 41,
+  "to_verse": 43,
+  "confidence": "high"
+ },
+ {
+  "no": 7,
+  "title": "باب التفخيم",
+  "from_verse": 44,
+  "to_verse": 49,
+  "confidence": "high"
+ },
+ {
+  "no": 8,
+  "title": "باب أحكام الإدغام",
+  "from_verse": 50,
+  "to_verse": 51,
+  "confidence": "high"
+ },
+ {
+  "no": 9,
+  "title": "باب الضاد والظاء",
+  "from_verse": 52,
+  "to_verse": 61,
+  "confidence": "high"
+ },
+ {
+  "no": 10,
+  "title": "باب أحكام النون والميم الساكنتين والمشددتين",
+  "from_verse": 62,
+  "to_verse": 68,
+  "confidence": "high"
+ },
+ {
+  "no": 11,
+  "title": "باب أحكام المد",
+  "from_verse": 69,
+  "to_verse": 72,
+  "confidence": "high"
+ },
+ {
+  "no": 12,
+  "title": "باب الوقف والابتداء",
+  "from_verse": 73,
+  "to_verse": 78,
+  "confidence": "high"
+ },
+ {
+  "no": 13,
+  "title": "باب المقطوع والموصول في الرسم",
+  "from_verse": 79,
+  "to_verse": 93,
+  "confidence": "high"
+ },
+ {
+  "no": 14,
+  "title": "باب هاءات التأنيث المرسومة في المصحف تاء",
+  "from_verse": 94,
+  "to_verse": 100,
+  "confidence": "high"
+ },
+ {
+  "no": 15,
+  "title": "باب الابتداء بهمزة الوصل",
+  "from_verse": 101,
+  "to_verse": 103,
+  "confidence": "high"
+ },
+ {
+  "no": 16,
+  "title": "باب الوقف على أواخر الكلم",
+  "from_verse": 104,
+  "to_verse": 105,
+  "confidence": "high"
+ },
+ {
+  "no": 17,
+  "title": "الخاتمة",
+  "from_verse": 106,
+  "to_verse": 109,
+  "confidence": "high"
+ }
+]
