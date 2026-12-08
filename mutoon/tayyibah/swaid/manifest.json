@@ -10,8 +10,9 @@
  "licence": null,
  "licence_note": "صفحة الأرشيف لا تذكر ترخيصًا؛ الرافع اسمه لا يحدد حقوق النشر.",
  "segments": "segments.json",
- "segments_note": "لا توجد توقيتات بيت-بيت لهذا التسجيل بعد؛ تُضاف كملف segments.json بنفس المجلد.",
- "intro_trimmed_seconds": 15.16,
+ "segments_note": "التوقيتات في segments.json: بداية ونهاية كل بيت بالنسبة لبداية هذا الملف.",
+ "intro_trimmed_seconds": 13.98,
  "announce": "announce.m4a",
- "audio_note": "الصوت مقصوص عند أول بيت؛ التوقيتات في segments.json نسبة إلى بداية هذا الملف."
+ "audio_note": "الصوت مقصوص عند أول بيت؛ التوقيتات في segments.json نسبة إلى بداية هذا الملف.",
+ "verses": 1015
 }
