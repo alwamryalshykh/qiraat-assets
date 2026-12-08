@@ -1,0 +1,14 @@
+{
+ "matn": "jazariyyah",
+ "reciter": "أيمن سويد",
+ "reciter_key": "swaid",
+ "audio": "audio.m4a",
+ "text": "text.txt",
+ "format": "aac-lc mono 32 kbit in m4a",
+ "duration_seconds": 1223.733,
+ "source": "https://archive.org/download/qurani-matn-al-jazariyyah/jazariyyah_ayman_swaid.mp3",
+ "licence": null,
+ "licence_note": "صفحة الأرشيف لا تذكر ترخيصًا؛ الرافع اسمه لا يحدد حقوق النشر.",
+ "segments": null,
+ "segments_note": "لا توجد توقيتات بيت-بيت لهذا التسجيل بعد؛ تُضاف كملف segments.json بنفس المجلد."
+}

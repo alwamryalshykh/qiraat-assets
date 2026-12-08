@@ -1,0 +1,14 @@
+{
+ "matn": "shatibiyyah",
+ "reciter": "طه الفهد",
+ "reciter_key": "taha-al-fahd",
+ "audio": "audio.m4a",
+ "text": "text.txt",
+ "format": "aac-lc mono 32 kbit in m4a",
+ "duration_seconds": 12242.234,
+ "source": "https://archive.org/download/Mutun_kiraat_mujtami3a/shatbeya.mp3",
+ "licence": null,
+ "licence_note": "صفحة الأرشيف لا تذكر ترخيصًا؛ الرافع اسمه لا يحدد حقوق النشر.",
+ "segments": null,
+ "segments_note": "لا توجد توقيتات بيت-بيت لهذا التسجيل بعد؛ تُضاف كملف segments.json بنفس المجلد."
+}
