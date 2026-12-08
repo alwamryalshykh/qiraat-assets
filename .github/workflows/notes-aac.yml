@@ -1,0 +1,43 @@
+name: Notes pack in AAC
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/notes-aac.yml'
+permissions:
+  contents: write
+jobs:
+  aac:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Transcode every sentence to AAC
+        run: |
+          python3 - <<'PY'
+          import concurrent.futures, glob, os, subprocess
+          os.makedirs('/tmp/aac/clips', exist_ok=True)
+          files = sorted(glob.glob('notes/clips/*.ogg'))
+          print('clips:', len(files))
+          def one(f):
+              b = os.path.basename(f)[:-4]
+              out = '/tmp/aac/clips/%s.m4a' % b
+              subprocess.run(['ffmpeg', '-nostdin', '-y', '-v', 'error', '-i', f,
+                              '-ac', '1', '-ar', '44100', '-c:a', 'aac', '-b:a', '32k',
+                              '-movflags', '+faststart', out], check=True)
+              return os.path.getsize(out)
+          with concurrent.futures.ThreadPoolExecutor(max_workers=4) as ex:
+              sizes = list(ex.map(one, files))
+          print('converted:', len(sizes), 'total bytes:', sum(sizes))
+          PY
+          cd /tmp/aac && zip -q -9 -r /tmp/khalf-aac.zip clips
+          ls -l /tmp/khalf-aac.zip
+          sha256sum /tmp/khalf-aac.zip
+      - name: Commit the pack
+        run: |
+          set -e
+          cp /tmp/khalf-aac.zip notes/khalf-aac.zip
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add notes/khalf-aac.zip
+          git commit -m "notes: the same pack in AAC, playable on every Android version"
+          git push
