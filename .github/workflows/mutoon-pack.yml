@@ -23,8 +23,12 @@ jobs:
           READY = [
               ("shatibiyyah", "swaid", "shatibiyyah_swaid",
                "https://archive.org/download/qurani-matn-al-shatibiyyah/shatibiyyah_ayman_swaid.mp3", 48000),
+              ("shatibiyyah", "taha-al-fahd", "shatibiyyah_taha",
+               "https://archive.org/download/Mutun_kiraat_mujtami3a/shatbeya.mp3", 16000),
               ("tayyibah", "swaid", "tayyibah_swaid",
                "https://archive.org/download/qurani-matn-tayyibat-al-nashr/tayyibah_ayman_swaid.mp3", 44100),
+              ("tayyibah", "taha-al-fahd", "tayyibah_taha",
+               "https://archive.org/download/Mutun_kiraat_mujtami3a/tayebatunashr.mp3", 22050),
               ("jazariyyah", "swaid", "jazariyyah_swaid",
                "https://archive.org/download/qurani-matn-al-jazariyyah/jazariyyah_ayman_swaid.mp3", 44100),
               ("jazariyyah", "taha-al-fahd", "jazariyyah_taha",
