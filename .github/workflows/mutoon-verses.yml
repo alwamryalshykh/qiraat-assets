@@ -1,0 +1,33 @@
+name: Mutoon verse clips (one audio file per bait)
+on:
+  push:
+    paths:
+      - '.github/workflows/mutoon-verses.yml'
+      - 'tools/cut_verses.py'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  verses:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - name: Cut one audio file per bait
+        run: |
+          set -e
+          ffmpeg -version | head -1
+          python3 tools/cut_verses.py
+      - name: Commit the clips
+        run: |
+          set -e
+          rm -f src_*.m4a
+          git config user.name "qiraat-bot"
+          git config user.email "qiraat-bot@users.noreply.github.com"
+          git add mutoon
+          if git diff --cached --quiet; then
+            echo "nothing to commit"
+          else
+            git commit -m "mutoon: one audio file per bait, 150ms silence at both ends"
+            git push
+          fi
