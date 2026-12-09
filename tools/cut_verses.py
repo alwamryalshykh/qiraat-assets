@@ -88,3 +88,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+# A clip is the بيت itself, nothing before it and nothing after it.
