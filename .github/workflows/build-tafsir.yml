@@ -1,0 +1,92 @@
+name: Build tafsir data
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/build-tafsir.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch and build the four tafsir books
+        run: |
+          python3 - <<'PY'
+          import json, os, gzip, urllib.request
+          from concurrent.futures import ThreadPoolExecutor
+          BASE = 'https://raw.githubusercontent.com/spa5k/tafsir_api/v1.2.3/tafsir'
+          BOOKS = [('jalalayn','ar-tafsir-al-jalalayn','تفسير الجلالين','جلال الدين المحلي وجلال الدين السيوطي'),
+                   ('nasafi','tafsir-al-nasafi','مدارك التنزيل وحقائق التأويل','أبو البركات النسفي'),
+                   ('tabari','ar-tafsir-al-tabari','جامع البيان','ابن جرير الطبري'),
+                   ('qurtubi','ar-tafseer-al-qurtubi','الجامع لأحكام القرآن','أبو عبد الله القرطبي')]
+          SRC = '/tmp/tsrc'
+          def get(url, path):
+              for _ in range(4):
+                  try:
+                      with urllib.request.urlopen(url, timeout=60) as r:
+                          data = r.read()
+                      open(path, 'wb').write(data)
+                      return True
+                  except Exception:
+                      pass
+              return False
+          jobs = []
+          for bid, slug, name, author in BOOKS:
+              os.makedirs(f'{SRC}/{slug}', exist_ok=True)
+              for s in range(1, 115):
+                  jobs.append((f'{BASE}/{slug}/{s}.json', f'{SRC}/{slug}/{s}.json'))
+          with ThreadPoolExecutor(max_workers=12) as ex:
+              res = list(ex.map(lambda a: get(*a), jobs))
+          print('downloaded', sum(res), 'of', len(jobs))
+          if not all(res):
+              raise SystemExit('download incomplete')
+          def units(d, last):
+              d = sorted(d, key=lambda e: int(e['ayah']))
+              out = []
+              for i, e in enumerate(d):
+                  a = int(e['ayah']); t = (e.get('text') or '').strip()
+                  if not t: continue
+                  nxt = int(d[i+1]['ayah']) if i + 1 < len(d) else last + 1
+                  out.append([a, nxt - 1, t])
+              m = []
+              for u in out:
+                  if m and m[-1][2] == u[2] and m[-1][1] + 1 >= u[0]:
+                      m[-1][1] = max(m[-1][1], u[1])
+                  else:
+                      m.append(u)
+              return m
+          OUT = 'tafsir'
+          idx = {'books': [], 'updated': '2026-12-09', 'source': 'spa5k/tafsir_api v1.2.3 (MIT)'}
+          total = 0
+          for bid, slug, name, author in BOOKS:
+              os.makedirs(f'{OUT}/{bid}', exist_ok=True)
+              cov = 0
+              for s in range(1, 115):
+                  d = json.load(open(f'{SRC}/{slug}/{s}.json', encoding='utf-8'))
+                  last = max(int(e['ayah']) for e in d) if d else 0
+                  u = units(d, last)
+                  cov += sum(x[1] - x[0] + 1 for x in u)
+                  raw = json.dumps({'s': s, 'last': last, 'u': u}, ensure_ascii=False, separators=(',', ':')).encode()
+                  with gzip.open(f'{OUT}/{bid}/{s}.json.gz', 'wb', compresslevel=9) as f:
+                      f.write(raw)
+              idx['books'].append({'id': bid, 'name': name, 'author': author, 'default': bid == 'jalalayn', 'ayahs': cov})
+              print(bid, 'coverage', cov)
+          json.dump(idx, open(f'{OUT}/index.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+          print('done, files:', sum(len(fs) for _, _, fs in os.walk(OUT)))
+          PY
+      - name: Commit the tafsir files
+        run: |
+          git config user.name "qiraat-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add tafsir
+          git diff --cached --quiet && echo "nothing to commit" && exit 0
+          git commit -m "tafsir: build four books (Jalalayn, Nasafi, Tabari, Qurtubi)"
+          for i in 1 2 3; do
+            git pull --rebase --autostash origin main && git push && break
+            sleep 15
+          done
