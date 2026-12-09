@@ -33,6 +33,15 @@ jobs:
           if git diff --cached --quiet; then
             echo "nothing to commit"
           else
-            git commit -m "mutoon: one audio file per bait, 150ms silence at both ends"
-            git push
+            git commit -m "mutoon: one audio file per bait, cut exactly at the published bounds"
+            ok=0
+            for i in 1 2 3; do
+              if git pull --rebase --autostash origin main && git push; then ok=1; break; fi
+              echo "push attempt $i failed, retrying"
+              sleep 15
+            done
+            if [ "$ok" != "1" ]; then
+              echo "push failed after 3 attempts"
+              exit 1
+            fi
           fi
