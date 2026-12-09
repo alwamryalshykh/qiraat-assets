@@ -1,11 +1,14 @@
 #!/usr/bin/env python3
-"""One audio file per بيت, cut from the متن's recording and padded with silence.
+"""One audio file per بيت, cut from the متن's recording exactly at its bounds.
 
-The timings come from mutoon/segments-v2.b64: a gzipped, base64 JSON of
-"<matn>/<reciter>" -> [[start, end], ...] in seconds of the recording published on the site.
-Each clip gets 150 ms of silence at both ends, so a player that is slow to open or late to
-stop can never eat the first letter or the last word. The audio is re-encoded at the same
-rate and mono, so a clip is about 40 kB.
+The timings come from mutoon/<matn>/<reciter>/segments.json: [[start, end], ...] in seconds of
+the recording published on the site. That file is the published alignment; the older
+mutoon/segments-v2.b64 pack is ignored, because it drifted from the published files (up to
+15 s in three groups) and cutting from it puts a بيت at the wrong place in the recording.
+A clip is exactly [start, end] of the recording: no silence is added at either end, because
+a clip that starts before its بيت plays the last syllable of the بيت before it, and a clip
+that ends after its بيت plays the first syllable of the بيت after it. The audio is re-encoded
+at the same rate and mono, so a clip is about 40 kB.
 """
 import base64
 import gzip
@@ -19,16 +22,11 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE = "https://alwamryalshykh.github.io/qiraat-assets/mutoon/%s/%s/audio.m4a"
 MATNS = ("shatibiyyah", "tayyibah", "jazariyyah")
 RECITERS = ("swaid", "taha-al-fahd")
-PAD = "0.15"
 RATE = "32k"
 
 
 def timings():
     """The published timings, as a mapping "<matn>/<reciter>" -> [[start, end], ...]."""
-    packed = os.path.join(ROOT, "mutoon", "segments-v2.b64")
-    if os.path.exists(packed):
-        with open(packed, "rb") as f:
-            return json.loads(gzip.decompress(base64.b64decode(f.read())).decode("utf-8"))
     out = {}
     for matn in MATNS:
         for rec in RECITERS:
@@ -68,7 +66,6 @@ def cut(job):
     src, start, dur, out = job
     cmd = ["ffmpeg", "-nostdin", "-hide_banner", "-loglevel", "error",
            "-ss", "%.3f" % start, "-t", "%.3f" % dur, "-i", src,
-           "-af", "adelay=150:all=1,apad=pad_dur=" + PAD,
            "-c:a", "aac", "-b:a", RATE, "-ac", "1", "-movflags", "+faststart", "-y", out]
     p = subprocess.run(cmd, capture_output=True)
     if p.returncode != 0:
