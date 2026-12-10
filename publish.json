@@ -1,9 +1,9 @@
 {
- "tag": "v1.87",
- "file": "qiraat-1.87.apk",
- "sha256": "8e90505c78387d488cf6c966d6eb76ba30c0966933fb6ce0ab6901c997cee9a3",
+ "tag": "v1.88",
+ "file": "qiraat-1.88.apk",
+ "sha256": "8801edfe93aa92604b37c9968d2d7ae7f941f42729f0db4a4c0067bbbf3a110f",
  "size": 4665714,
- "title": "qiraat 1.87",
- "notes": "release-1.87.md",
- "site_name": "qiraat-1.87-8e90505c.apk"
+ "title": "qiraat 1.88",
+ "notes": "release-1.88.md",
+ "site_name": "qiraat-1.88-8801edfe.apk"
 }
