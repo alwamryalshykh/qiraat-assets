@@ -1,8 +1,19 @@
 {
  "schema": 1,
  "updated": "2026-12-10",
- "latest": 83,
+ "latest": 84,
  "versions": [
+  {
+   "code": 84,
+   "name": "1.83",
+   "date": "2026-12-10",
+   "apk": "https://github.com/alwamryalshykh/qiraat-assets/releases/download/v1.83/qiraat-1.83.apk",
+   "size": 4657522,
+   "sha256": "ebeb6b317618fc4769a0617b24f50621fcc36491e0b42ce60d0dab7682c7234a",
+   "notes": [
+    "التطبيق بقى يقرا مانيفست التحديث من raw مباشرة، فالنسخة الجديدة بتوصل له فورًا بعد النشر بدل ما يستنى بناء الموقع اللي كان بيتأخر دقايق ويخلّي الإشعار يجي متأخر نسخة. نسخة الموقع فضلت احتياطي بس لو raw فشل."
+   ]
+  },
   {
    "code": 83,
    "name": "1.82",
