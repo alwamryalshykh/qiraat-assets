@@ -65,11 +65,17 @@ jobs:
               os.makedirs(f'{SRC}/{slug}', exist_ok=True)
               for s in range(1, 115):
                   jobs.append((f'{BASE}/{slug}/{s}.json', f'{SRC}/{slug}/{s}.json'))
-          with ThreadPoolExecutor(max_workers=12) as ex:
+          with ThreadPoolExecutor(max_workers=6) as ex:
               res = list(ex.map(lambda a: get(*a), jobs))
           print('downloaded', sum(res), 'of', len(jobs))
-          if not all(res):
-              raise SystemExit('download incomplete')
+          # تمريرة تانية على اللي فشل: سيرفر واحد بيفشل في ملف أو اتنين، ومش معقول
+          # ده يضيّع ٢٨ كتاب. بعد التمريرة التانية بنكمّل باللي معانا.
+          failed = [j for j, ok in zip(jobs, res) if not ok]
+          if failed:
+              print('retrying', len(failed))
+              with ThreadPoolExecutor(max_workers=3) as ex:
+                  res2 = list(ex.map(lambda a: get(*a), failed))
+              print('retry recovered', sum(res2), 'of', len(failed))
           def units(d, last):
               d = sorted(d, key=lambda e: int(e['ayah']))
               out = []
@@ -91,16 +97,34 @@ jobs:
           for bid, slug, name, author in BOOKS:
               os.makedirs(f'{OUT}/{bid}', exist_ok=True)
               cov = 0
+              made = 0
+              missing = []
               for s in range(1, 115):
-                  d = json.load(open(f'{SRC}/{slug}/{s}.json', encoding='utf-8'))
+                  src = f'{SRC}/{slug}/{s}.json'
+                  if not os.path.exists(src):
+                      missing.append(s)
+                      continue
+                  try:
+                      d = json.load(open(src, encoding='utf-8'))
+                  except Exception:
+                      missing.append(s)
+                      continue
+                  if not d:
+                      missing.append(s)
+                      continue
                   last = max(int(e['ayah']) for e in d) if d else 0
                   u = units(d, last)
                   cov += sum(x[1] - x[0] + 1 for x in u)
+                  made += 1
+                  _ = s
                   raw = json.dumps({'s': s, 'last': last, 'u': u}, ensure_ascii=False, separators=(',', ':')).encode()
                   with gzip.open(f'{OUT}/{bid}/{s}.json.gz', 'wb', compresslevel=9) as f:
                       f.write(raw)
+              if made < 100:
+                  print('SKIP', bid, 'only', made, 'surahs, missing', len(missing))
+                  continue
               idx['books'].append({'id': bid, 'name': name, 'author': author, 'default': bid == 'jalalayn', 'ayahs': cov})
-              print(bid, 'coverage', cov)
+              print(bid, 'coverage', cov, 'surahs', made)
           json.dump(idx, open(f'{OUT}/index.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
           print('done, files:', sum(len(fs) for _, _, fs in os.walk(OUT)))
           PY
