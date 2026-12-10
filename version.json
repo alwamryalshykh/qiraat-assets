@@ -1,25 +1,13 @@
 {
   "schema": 1,
-  "updated": "2026-12-10T16:51:00+02:00",
-  "latest": 99,
+  "updated": "2026-12-10T16:49:00+02:00",
+  "latest": 98,
   "versions": [
-    {
-      "code": 99,
-      "name": "1.98",
-      "date": "2026-12-10",
-      "apk": "https://github.com/alwamryalshykh/qiraat-assets/releases/download/v1.98/1-qiraat-1.98-1b133882.apk",
-      "size": 4653352,
-      "sha256": "1b133882557d25f381be3dd287f1961c7e76d71e247ed5216249c0028bf27b5f",
-      "notes": [
-        "لو ملف من ملفات المصحف ما اتقراش (التنسيق، أو أسماء السور، أو جدول النطق)، التطبيق بيقولها مرة واحدة بدل ما يفضل ساكت.",
-        "شرح الآية لو ملفه ما اتقراش بقى يقول «شرح الآية ما اتقراش من الملف» بدل ما تبان كأنها من غير شرح."
-      ]
-    },
     {
       "code": 98,
       "name": "1.97",
       "date": "2026-12-10",
-      "apk": "https://github.com/alwamryalshykh/qiraat-assets/releases/download/v1.97/1-qiraat-1.97-5b79027f.apk",
+      "apk": "https://github.com/alwamryalshykh/qiraat-assets/releases/download/v1.98/2-qiraat-1.98-1b133882.apk",
       "size": 4649256,
       "sha256": "5b79027fbf9fd00b4d148809b07e2510ddcecec4ffd1821e7c93b11e1aac573f",
       "notes": [
