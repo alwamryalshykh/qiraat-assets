@@ -1,9 +1,9 @@
 {
- "tag": "v1.80",
- "file": "qiraat-1.80.apk",
- "sha256": "96a543048f724feef9fc865c60cb1c4e88b52c0d5575ea9002e4beb55bc31d9c",
- "size": 4653426,
- "title": "qiraat 1.80",
- "notes": "release-1.80.md",
- "site_name": "qiraat-1.80-96a54304.apk"
+ "tag": "v1.81",
+ "file": "qiraat-1.81.apk",
+ "sha256": "e9c8d1f2a6141e7a60082dc2815af96b518d346e59d71f35aae90e55ee8450ec",
+ "size": 4657522,
+ "title": "qiraat 1.81",
+ "notes": "release-1.81.md",
+ "site_name": "qiraat-1.81-e9c8d1f2.apk"
 }
