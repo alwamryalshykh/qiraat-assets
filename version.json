@@ -1,8 +1,19 @@
 {
  "schema": 1,
  "updated": "2026-12-10",
- "latest": 82,
+ "latest": 83,
  "versions": [
+  {
+   "code": 83,
+   "name": "1.82",
+   "date": "2026-12-10",
+   "apk": "https://github.com/alwamryalshykh/qiraat-assets/releases/download/v1.82/qiraat-1.82.apk",
+   "size": 4657522,
+   "sha256": "aa7ef50cc37c010539120098e66ee4f864da8ca3bea878f77e0e7a79e2bf6e38",
+   "notes": [
+    "قارئ الشاشة: مفيش حاجة في التطبيق بتعتمد على TalkBack. الكلام كله بيخرج بمنطقة حيّة قياسية (live region) وبحدث إعلان قياسي، وشريط تنزيل التحديث بقى هو نفسه منطقة حيّة، فاللي بيقوله بيتقري بأي قارئ: TalkBack أو Jieshuo أو غيره."
+   ]
+  },
   {
    "code": 82,
    "name": "1.81",
