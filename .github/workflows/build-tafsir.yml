@@ -20,7 +20,8 @@ jobs:
           import json, os, gzip, urllib.request
           from concurrent.futures import ThreadPoolExecutor
           BASE = 'https://raw.githubusercontent.com/spa5k/tafsir_api/v1.2.3/tafsir'
-          BOOKS = [('jalalayn','ar-tafsir-al-jalalayn','تفسير الجلالين','جلال الدين المحلي وجلال الدين السيوطي'),
+          BOOKS = [
+                   ('jalalayn','ar-tafsir-al-jalalayn','تفسير الجلالين','جلال الدين المحلي وجلال الدين السيوطي'),
                    ('nasafi','tafsir-al-nasafi','مدارك التنزيل وحقائق التأويل','أبو البركات النسفي'),
                    ('tabari','ar-tafsir-al-tabari','جامع البيان','ابن جرير الطبري'),
                    ('qurtubi','ar-tafseer-al-qurtubi','الجامع لأحكام القرآن','أبو عبد الله القرطبي'),
@@ -47,8 +48,7 @@ jobs:
                    ('qasimi','mahasin-al-ta-wil-al-qasimi','محاسن التأويل','جمال الدين القاسمي'),
                    ('mawardi','tafsir-al-mawardi','النكت والعيون','أبو الحسن الماوردي'),
                    ('samarqandi','tafsir-al-samarqandi','بحر العلوم','أبو الليث السمرقندي'),
-                   ('wajizwahidi','al-wajiz-wahidi','الوجيز','الواحدي'),
-                   ,]
+                   ('wajizwahidi','al-wajiz-wahidi','الوجيز','الواحدي')]
           SRC = '/tmp/tsrc'
           def get(url, path):
               for _ in range(4):
