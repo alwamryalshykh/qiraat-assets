@@ -27,6 +27,20 @@ jobs:
           ls -l qiraat-1.77.apk
           sha256sum qiraat-1.77.apk
           printf '%s  %s\n' b8d1304424ab21a5099c463e2b4605a6bd8890f199313b12142992407076d134 qiraat-1.77.apk | sha256sum -c -
+      - name: put the apk on the site root
+        run: |
+          set -euo pipefail
+          cp qiraat-1.77.apk qiraat-1.77-b8d13044.apk
+          git config user.name "qiraat-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add qiraat-1.77-b8d13044.apk
+          if git diff --cached --quiet; then
+            echo "already on the site root"
+          else
+            git commit -m "site: publish qiraat 1.77 apk for the in-app update"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
       - name: publish release asset
         env:
           GH_TOKEN: ${{ github.token }}
