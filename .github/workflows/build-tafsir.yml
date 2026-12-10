@@ -14,7 +14,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Fetch and build the four tafsir books
+      - name: Fetch and build every Arabic tafsir book
         run: |
           python3 - <<'PY'
           import json, os, gzip, urllib.request
@@ -23,7 +23,32 @@ jobs:
           BOOKS = [('jalalayn','ar-tafsir-al-jalalayn','تفسير الجلالين','جلال الدين المحلي وجلال الدين السيوطي'),
                    ('nasafi','tafsir-al-nasafi','مدارك التنزيل وحقائق التأويل','أبو البركات النسفي'),
                    ('tabari','ar-tafsir-al-tabari','جامع البيان','ابن جرير الطبري'),
-                   ('qurtubi','ar-tafseer-al-qurtubi','الجامع لأحكام القرآن','أبو عبد الله القرطبي')]
+                   ('qurtubi','ar-tafseer-al-qurtubi','الجامع لأحكام القرآن','أبو عبد الله القرطبي'),
+                   ('ibnkathir','ar-tafsir-ibn-kathir','تفسير ابن كثير','الحافظ ابن كثير'),
+                   ('muyassar','ar-tafsir-muyassar','التفسير الميسر','مجمع الملك فهد'),
+                   ('saadi','ar-tafsir-as-saadi','تيسير الكريم الرحمن','عبد الرحمن بن ناصر السعدي'),
+                   ('baghawi','ar-tafsir-al-baghawi','معالم التنزيل','أبو محمد الحسين البغوي'),
+                   ('wasit','ar-tafsir-al-wasit','التفسير الوسيط','محمد سيد طنطاوي'),
+                   ('baydawi','tafsir-al-baydawi','أنوار التنزيل وأسرار التأويل','ناصر الدين البيضاوي'),
+                   ('razi','tafsir-al-razi','مفاتيح الغيب','فخر الدين الرازي'),
+                   ('shawkani','fath-al-qadir-al-shawkani','فتح القدير','محمد بن علي الشوكاني'),
+                   ('alusi','tafsir-al-alusi','روح المعاني','شهاب الدين الألوسي'),
+                   ('ibnatiyyah','al-muharrar-al-wajiz-ibn-atiyyah','المحرر الوجيز','ابن عطية الأندلسي'),
+                   ('ibnjawzi','tafsir-ibn-al-jawzi','زاد المسير','ابن الجوزي'),
+                   ('ibnqayyim','tafsir-ibn-al-qayyim','تفسير ابن القيم','ابن قيم الجوزية'),
+                   ('durrmanthur','al-durr-al-manthur','الدر المنثور','جلال الدين السيوطي'),
+                   ('kashshaf','al-kashshaf-al-zamakhshari','الكشاف','الزمخشري'),
+                   ('bahrmuhit','al-bahr-al-muhit','البحر المحيط','أبو حيان الأندلسي'),
+                   ('mukhtasar','ar-tafsir-al-mukhtasar','المختصر في التفسير','مركز تفسير للدراسات القرآنية'),
+                   ('samani','tafsir-al-sam-ani','تفسير القرآن','أبو المظفر السمعاني'),
+                   ('thaalibi','ar-tafsir-al-tha-alibi','الجواهر الحسان','الثعالبي'),
+                   ('ibnabihatim','tafsir-ibn-abi-hatim','تفسير القرآن العظيم','ابن أبي حاتم'),
+                   ('ibnuthaymeen','tafsir-ibn-uthaymeen','تفسير ابن عثيمين','محمد بن صالح العثيمين'),
+                   ('qasimi','mahasin-al-ta-wil-al-qasimi','محاسن التأويل','جمال الدين القاسمي'),
+                   ('mawardi','tafsir-al-mawardi','النكت والعيون','أبو الحسن الماوردي'),
+                   ('samarqandi','tafsir-al-samarqandi','بحر العلوم','أبو الليث السمرقندي'),
+                   ('wajizwahidi','al-wajiz-wahidi','الوجيز','الواحدي'),
+                   ,]
           SRC = '/tmp/tsrc'
           def get(url, path):
               for _ in range(4):
@@ -61,7 +86,7 @@ jobs:
                       m.append(u)
               return m
           OUT = 'tafsir'
-          idx = {'books': [], 'updated': '2026-12-09', 'source': 'spa5k/tafsir_api v1.2.3 (MIT)'}
+          idx = {'books': [], 'updated': '2026-12-10', 'source': 'spa5k/tafsir_api v1.2.3 (MIT)'}
           total = 0
           for bid, slug, name, author in BOOKS:
               os.makedirs(f'{OUT}/{bid}', exist_ok=True)
@@ -85,7 +110,7 @@ jobs:
           git config user.email "actions@users.noreply.github.com"
           git add tafsir
           git diff --cached --quiet && echo "nothing to commit" && exit 0
-          git commit -m "tafsir: build four books (Jalalayn, Nasafi, Tabari, Qurtubi)"
+          git commit -m "tafsir: build the Arabic tafsir books"
           for i in 1 2 3; do
             git pull --rebase --autostash origin main && git push && break
             sleep 15
