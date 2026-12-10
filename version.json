@@ -1,8 +1,19 @@
 {
   "schema": 1,
-  "updated": "2026-12-10T16:52:00+02:00",
-  "latest": 99,
+  "updated": "2026-12-10T16:54:00+02:00",
+  "latest": 100,
   "versions": [
+    {
+      "code": 100,
+      "name": "1.99",
+      "date": "2026-12-10",
+      "apk": "https://github.com/alwamryalshykh/qiraat-assets/releases/download/v1.99/1-qiraat-1.99-98eaec64.apk",
+      "size": 4653352,
+      "sha256": "98eaec64d8cf066c9c9a4048c7c4bce1a38a66b316fd7579562a7cd69c1fdc88",
+      "notes": [
+        "رسائل الخطأ في شاشة الصفحة والتصدير بقت عربي بدل «no file» و«decode failed» و«E1: ...»."
+      ]
+    },
     {
       "code": 99,
       "name": "1.98",
