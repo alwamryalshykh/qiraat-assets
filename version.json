@@ -1,8 +1,19 @@
 {
  "schema": 1,
  "updated": "2026-12-10",
- "latest": 79,
+ "latest": 80,
  "versions": [
+  {
+   "code": 80,
+   "name": "1.79",
+   "date": "2026-12-10",
+   "apk": "https://github.com/alwamryalshykh/qiraat-assets/releases/download/v1.79/qiraat-1.79.apk",
+   "size": 4649330,
+   "sha256": "d0872d8635d0bbab6d0577e864d1474252670e0ba69c73ed80f1489b1563aa63",
+   "notes": [
+    "اسم مصحف الإذاعة بتاع المنشاوي بقى «محمد صديق المنشاوي — القديم — تسجيل إذاعة القرآن الكريم من القاهرة»."
+   ]
+  },
   {
    "code": 79,
    "name": "1.78",
