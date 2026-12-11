@@ -1,24 +1,22 @@
-name: Fill the two pages the renderer missed
+name: slim
 on:
   workflow_dispatch:
 permissions:
   contents: write
 jobs:
-  fill:
+  slim:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Decode the two images
-        run: |
-          mkdir -p pages/douri pages/shubah
-          base64 -d fill1.b64 > pages/douri/288.png
-          base64 -d fill2.b64 > pages/shubah/092.png
-          ls -l pages/douri/288.png pages/shubah/092.png
-          sha256sum pages/douri/288.png pages/shubah/092.png
-      - name: Commit and push
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add pages/douri/288.png pages/shubah/092.png
-          git commit -m "Add the two pages the renderer missed"
-          git push
+      - run: |
+          git config user.name qiraat-bot
+          git config user.email bot@users.noreply.github.com
+          git tag pre-slim-$(date -u +%Y%m%d-%H%M) && git push --tags
+          sed -i '/Extract audio and notes folders/,/Assemble the app APK/{/Assemble/!d}' .github/workflows/publish.yml
+          sed -i '/Extract audio, notes and pages folders/,/Commit and push/{/Commit and push/!d}' .github/workflows/main.yml
+          sed -i 's/for d in audio notes/for d in audio/' .github/workflows/publish.yml .github/workflows/main.yml
+          git rm -rq notes
+          git rm -rq --ignore-unmatch .github/workflows/slim.yml
+          git rm -q qiraat-1.*.apk apkb64-*.txt apkchunks.sha256 fill1.b64 fill2.b64
+          git rm -q .github/workflows/notes-aac.yml .github/workflows/fill.yml .github/workflows/publish-apk.yml .github/workflows/publish-apk-177.yml
+          git commit -qm "slim: drop the old site-root APKs, the unused notes pack and the workflows that fed them" && git push
