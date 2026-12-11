@@ -1,28 +1,20 @@
-name: Mutoon texts
+name: restore notes packs
 on:
   workflow_dispatch:
 permissions:
   contents: write
 jobs:
-  copy:
+  restore:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Copy each text beside both recitations
-        run: |
-          set -e
-          for m in shatibiyyah jazariyyah tayyibah; do
-            test -s "mutoon-src/$m.txt"
-            for r in swaid taha-al-fahd; do
-              mkdir -p "mutoon/$m/$r"
-              cp "mutoon-src/$m.txt" "mutoon/$m/$r/text.txt"
-            done
-          done
-          ls -l mutoon/*/*/text.txt
-      - name: Commit
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A mutoon
-          git commit -m "mutoon: text.txt beside every recording" || echo "nothing to commit"
+        with:
+          fetch-depth: 0
+      - run: |
+          git config user.name qiraat-bot
+          git config user.email bot@users.noreply.github.com
+          git checkout pre-slim-20261211-1911 -- notes/khalf.zip notes/khalf-aac.zip
+          ls -l notes
+          git add notes
+          git commit -m "notes: restore the two notes packs the app downloads"
           git push
