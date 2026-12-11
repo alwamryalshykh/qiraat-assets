@@ -29,31 +29,20 @@ jobs:
           mkdir -p "$GITHUB_WORKSPACE/pages"
           seq 1 604 | xargs -P 8 -I{} sh -c 'test -s "$GITHUB_WORKSPACE/pages/{}.png" || curl -sfL --retry 3 -o "$GITHUB_WORKSPACE/pages/{}.png" "https://raw.githubusercontent.com/Five-Prayers/quran-pages/main/quran_pages/{}.png"'
           find "$GITHUB_WORKSPACE/pages" -type f -name '*.png' | wc -l
-      - name: Extract audio, notes and pages folders
+      - name: Extract the audio folder
         run: |
           mkdir -p /tmp/extract
           for z in /tmp/pkg/*.zip; do unzip -q -o "$z" -d /tmp/extract; done
-          for d in audio notes pages; do
-            if [ -d "/tmp/extract/$d" ]; then
-              mkdir -p "$GITHUB_WORKSPACE/$d"
-              cp -R "/tmp/extract/$d/." "$GITHUB_WORKSPACE/$d/"
-            fi
-          done
-          find "$GITHUB_WORKSPACE" -type f | wc -l
-      - name: Build the notes pack zip
-        run: |
-          cd "$GITHUB_WORKSPACE"
-          if [ -d notes/clips ]; then
-            rm -f notes/khalf.zip
-            zip -qr0 notes/khalf.zip notes/manifest.json notes/clips
-            ls -l notes/khalf.zip
+          if [ -d /tmp/extract/audio ]; then
+            mkdir -p "$GITHUB_WORKSPACE/audio"
+            cp -R /tmp/extract/audio/. "$GITHUB_WORKSPACE/audio/"
           fi
       - name: Commit and push
         run: |
           cd "$GITHUB_WORKSPACE"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          for d in audio notes pages; do
+          for d in audio pages; do
             if [ -d "$d" ]; then git add -A "$d"; fi
           done
           if git diff --cached --quiet; then
